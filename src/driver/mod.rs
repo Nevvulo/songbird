@@ -220,6 +220,16 @@ impl Driver {
         self.send(CoreMessage::SetBitrate(bitrate));
     }
 
+    /// Sets the Opus encoder complexity for this connection.
+    ///
+    /// Valid values are 0–10 inclusive. Higher values use more CPU
+    /// but produce better quality at a given bitrate.
+    /// The default (from libopus) is 10.
+    #[instrument(skip(self))]
+    pub fn set_complexity(&mut self, complexity: u8) {
+        self.send(CoreMessage::SetComplexity(complexity));
+    }
+
     /// Stops playing audio from all sources, if any are set.
     #[instrument(skip(self))]
     pub fn stop(&mut self) {
