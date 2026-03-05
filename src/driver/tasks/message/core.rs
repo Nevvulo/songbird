@@ -16,6 +16,7 @@ pub enum CoreMessage {
     SetTrack(Option<TrackContext>),
     AddTrack(TrackContext),
     SetBitrate(Bitrate),
+    SetComplexity(u8),
     AddEvent(EventData),
     RemoveGlobalEvents,
     SetConfig(Config),

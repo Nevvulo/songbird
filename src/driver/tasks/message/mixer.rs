@@ -31,6 +31,7 @@ pub enum MixerMessage {
     SetTrack(Option<TrackContext>),
 
     SetBitrate(Bitrate),
+    SetComplexity(u8),
     SetConfig(Config),
     SetMute(bool),
 

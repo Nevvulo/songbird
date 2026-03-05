@@ -180,6 +180,10 @@ impl Mixer {
         self.encoder.set_bitrate(bitrate).map_err(Into::into)
     }
 
+    fn set_complexity(&mut self, complexity: u8) -> Result<()> {
+        self.encoder.set_complexity(complexity).map_err(Into::into)
+    }
+
     pub(crate) fn do_rebuilds(
         &mut self,
         event_failure: bool,
@@ -246,6 +250,12 @@ impl Mixer {
                 self.bitrate = b;
                 if let Err(e) = self.set_bitrate(b) {
                     error!("Failed to update bitrate {:?}", e);
+                }
+                Ok(())
+            },
+            MixerMessage::SetComplexity(c) => {
+                if let Err(e) = self.set_complexity(c) {
+                    error!("Failed to update complexity {:?}", e);
                 }
                 Ok(())
             },
